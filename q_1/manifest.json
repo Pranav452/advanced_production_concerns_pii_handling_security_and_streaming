@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Cursor-Style Agent",
+  "version": "1.0.0",
+  "description": "A VS Code extension that provides a multi-mode AI coding assistant with specialized functionalities.",
+  "author": "Your Name",
+  "license": "MIT",
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "images/icon48.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["images/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "toggleCodeMode": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+C"
+      },
+      "description": "Toggle Code Mode"
+    },
+    "toggleExplainMode": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E"
+      },
+      "description": "Toggle Explain Mode"
+    },
+    "toggleRefactorMode": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+R"
+      },
+      "description": "Toggle Refactor Mode"
+    }
+  },
+  "options_page": "options.html",
+  "homepage_url": "https://github.com/yourusername/cursor-style-agent",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/cursor-style-agent.git"
+  }
+}
